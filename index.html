@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pornchanok Portfolio | HRD & Marketing Analyst</title>
+    
+    <!-- Import Fonts: Prompt for Thai, and fallback system fonts similar to Google Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            /* Dark Theme (Default) */
+            --bg-color: #0f0f0f;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --card-bg: #1a1a1a;
+            --border-color: #333333;
+            --accent-color: #ffffff;
+            --hover-bg: #2a2a2a;
+            --btn-text: #000000;
+        }
+
+        [data-theme="light"] {
+            /* Light Theme */
+            --bg-color: #ffffff;
+            --text-color: #121212;
+            --text-muted: #666666;
+            --card-bg: #f5f5f5;
+            --border-color: #e0e0e0;
+            --accent-color: #121212;
+            --hover-bg: #e8e8e8;
+            --btn-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Use Product Sans / Google Sans if installed, else fallback to Prompt & Sans-serif */
+            font-family: 'Product Sans', 'Google Sans', 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation / Controls */
+        header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 2rem 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: transparent;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid transparent;
+        }
+
+        .controls-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        select {
+            appearance: none;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 30px 8px 15px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23888%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 10px auto;
+        }
+
+        select:hover {
+            border-color: var(--text-muted);
+        }
+
+        .theme-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-btn:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .theme-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Layout Main */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 5% 50px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Projects Section */
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+            position: relative;
+            display: inline-block;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: var(--text-muted);
+        }
+
+        .card-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .card-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        .card-footer {
+            margin-top: 30px;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-link:hover {
+            opacity: 0.8;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--hover-bg);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem 5%;
+            }
+            main {
+                padding-top: 100px;
+            }
+            .card {
+                min-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <!-- Header / Controls -->
+    <header>
+        <div class="controls-container">
+            <select id="lang-select" onchange="changeLanguage(this.value)">
+                <option value="th">🇹🇭 ไทย (TH)</option>
+                <option value="en">🇬🇧 English (EN)</option>
+                <option value="zh">🇨🇳 中文 (ZH)</option>
+                <option value="ko">🇰🇷 한국어 (KO)</option>
+                <option value="ja">🇯🇵 日本語 (JA)</option>
+            </select>
+            
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                <!-- Moon Icon (Default displayed for Dark mode to switch to light, handled by JS) -->
+                <svg id="theme-icon" xmlns="http://www.3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>PORNCHANOK PORTFOLIO</h1>
+            <p data-i18n="role">ที่ปรึกษานักวิเคราะห์การตลาดและพัฒนาทรัพยากรบุคคล (HRD & Marketing Analyst Consultant)</p>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="portfolio">
+            <h2 class="section-title" data-i18n="projects_title">ผลงานและประวัติของฉัน</h2>
+            
+            <div class="grid-container">
+                <!-- Project 1: AI Tools HR -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-i18n="p1_title">AI Tools HR</h3>
+                        <p data-i18n="p1_desc">ศูนย์รวมเครื่องมือ AI อัจฉริยะที่ช่วยยกระดับและเพิ่มประสิทธิภาพในการทำงานของฝ่ายทรัพยากรบุคคล (HR)</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://oataiportfolio.netlify.app/" target="_blank" class="btn-link" data-i18n="btn_visit">เข้าชมเว็บไซต์</a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Work Experience -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-i18n="p2_title">ประวัติการทำงานของโอ๊ต</h3>
+                        <p data-i18n="p2_desc">รวบรวมประสบการณ์การทำงานทั้งหมดในสายงาน HRD และ Marketing Analyst รวมถึงองค์กรที่เคยร่วมงาน</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-link btn-secondary" data-i18n="btn_view">ดูรายละเอียด</a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Background & Overview -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-i18n="p3_title">ตัวตนเบื้องหลัง (Overview)</h3>
+                        <p data-i18n="p3_desc">ภาพรวมประวัติส่วนตัว ประวัติการศึกษา ทักษะความสามารถ (Skills) และใบประกาศนียบัตรรับรอง (Certificates)</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-link btn-secondary" data-i18n="btn_view">ดูรายละเอียด</a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Past Works -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-i18n="p4_title">ผลงานที่ผ่านมา</h3>
+                        <p data-i18n="p4_desc">รวบรวมผลงาน โปรเจกต์ที่ประสบความสำเร็จ และผลลัพธ์ที่เกิดจากการวิเคราะห์และวางแผนการตลาดและการพัฒนาบุคลากร</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-link btn-secondary" data-i18n="btn_view">ดูรายละเอียด</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p data-i18n="footer">© 2026 Pornchanok Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- THEME TOGGLE LOGIC ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        // SVG Paths for icons
+        const sunIconPath = "M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z";
+        const moonIconPath = "M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z";
+
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.innerHTML = `<path d="${moonIconPath}" />`;
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.innerHTML = `<path d="${sunIconPath}" />`;
+            }
+        });
+
+        // --- LANGUAGE TRANSLATION LOGIC ---
+        const translations = {
+            th: {
+                role: "ที่ปรึกษานักวิเคราะห์การตลาดและพัฒนาทรัพยากรบุคคล (HRD & Marketing Analyst Consultant)",
+                projects_title: "ผลงานและประวัติของฉัน",
+                p1_title: "AI Tools HR",
+                p1_desc: "ศูนย์รวมเครื่องมือ AI อัจฉริยะที่ช่วยยกระดับและเพิ่มประสิทธิภาพในการทำงานของฝ่ายทรัพยากรบุคคล (HR)",
+                p2_title: "ประวัติการทำงานของโอ๊ต",
+                p2_desc: "รวบรวมประสบการณ์การทำงานทั้งหมดในสายงาน HRD และ Marketing Analyst รวมถึงองค์กรที่เคยร่วมงาน",
+                p3_title: "ตัวตนเบื้องหลัง (Overview)",
+                p3_desc: "ภาพรวมประวัติส่วนตัว ประวัติการศึกษา ทักษะความสามารถ (Skills) และใบประกาศนียบัตรรับรอง (Certificates)",
+                p4_title: "ผลงานที่ผ่านมา",
+                p4_desc: "รวบรวมผลงาน โปรเจกต์ที่ประสบความสำเร็จ และผลลัพธ์ที่เกิดจากการวิเคราะห์และวางแผนการตลาดและการพัฒนาบุคลากร",
+                btn_visit: "เข้าชมเว็บไซต์",
+                btn_view: "ดูรายละเอียด",
+                footer: "© 2026 Pornchanok Portfolio. สงวนลิขสิทธิ์."
+            },
+            en: {
+                role: "HRD & Marketing Analyst Consultant",
+                projects_title: "My Projects & Profile",
+                p1_title: "AI Tools HR",
+                p1_desc: "A hub of smart AI tools designed to elevate and optimize Human Resources (HR) operations.",
+                p2_title: "Oat's Work Experience",
+                p2_desc: "A compilation of professional experience in HRD and Marketing Analytics across various organizations.",
+                p3_title: "Background Overview",
+                p3_desc: "An overview of personal background, education, core skills, and professional certificates.",
+                p4_title: "Past Works",
+                p4_desc: "A collection of successful projects, works, and outcomes driven by marketing analysis and HRD planning.",
+                btn_visit: "Visit Website",
+                btn_view: "View Details",
+                footer: "© 2026 Pornchanok Portfolio. All rights reserved."
+            },
+            zh: {
+                role: "人力资源开发与营销分析顾问",
+                projects_title: "我的项目与个人简介",
+                p1_title: "AI 人力资源工具",
+                p1_desc: "智能AI工具汇集，旨在提升和优化人力资源（HR）运营的效率。",
+                p2_title: "Oat 的工作经验",
+                p2_desc: "汇编了在人力资源开发和营销分析领域的专业经验及曾合作的机构。",
+                p3_title: "个人背景概述",
+                p3_desc: "全面介绍个人背景、教育经历、核心技能（Skills）以及专业证书（Certificates）。",
+                p4_title: "过往作品",
+                p4_desc: "收集了过往成功的项目、作品，以及由营销分析和HRD规划驱动的成果。",
+                btn_visit: "访问网站",
+                btn_view: "查看详情",
+                footer: "© 2026 Pornchanok Portfolio. 保留所有权利。"
+            },
+            ko: {
+                role: "HRD 및 마케팅 분석 컨설턴트",
+                projects_title: "내 프로젝트 및 프로필",
+                p1_title: "AI 인사 도구",
+                p1_desc: "인사(HR) 운영을 최적화하고 향상시키기 위해 설계된 스마트 AI 도구 허브입니다.",
+                p2_title: "Oat의 업무 경험",
+                p2_desc: "여러 조직에서의 HRD 및 마케팅 분석 분야의 전문적인 업무 경험 모음.",
+                p3_title: "배경 개요",
+                p3_desc: "개인 배경, 학력, 핵심 기술(Skills) 및 전문 자격증(Certificates) 개요.",
+                p4_title: "과거 프로젝트",
+                p4_desc: "마케팅 분석 및 HRD 계획을 바탕으로 한 성공적인 프로젝트, 작업 및 결과 모음.",
+                btn_visit: "웹사이트 방문",
+                btn_view: "자세히 보기",
+                footer: "© 2026 Pornchanok Portfolio. 모든 권리 보유."
+            },
+            ja: {
+                role: "HRD＆マーケティングアナリストコンサルタント",
+                projects_title: "プロジェクトとプロフィール",
+                p1_title: "AI HRツール",
+                p1_desc: "人事（HR）業務を最適化・向上させるために設計されたスマートAIツールのハブ。",
+                p2_title: "Oatの職務経歴",
+                p2_desc: "様々な組織でのHRDおよびマーケティング分析における専門的な経験のまとめ。",
+                p3_title: "経歴の概要",
+                p3_desc: "個人の背景、学歴、コアスキル、および専門的な認定証（Certificates）の概要。",
+                p4_title: "過去の実績",
+                p4_desc: "マーケティング分析とHRD計画によって推進された成功したプロジェクト、作品、成果のコレクション。",
+                btn_visit: "ウェブサイトを開く",
+                btn_view: "詳細を見る",
+                footer: "© 2026 Pornchanok Portfolio. 無断複写・転載を禁じます。"
+            }
+        };
+
+        function changeLanguage(langCode) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[langCode] && translations[langCode][key]) {
+                    el.textContent = translations[langCode][key];
+                }
+            });
+            
+            // Adjust body font subtly based on language (optional enhancement)
+            if(langCode === 'th') {
+                document.body.style.fontFamily = "'Product Sans', 'Google Sans', 'Prompt', sans-serif";
+            } else if(langCode === 'zh' || langCode === 'ko' || langCode === 'ja') {
+                document.body.style.fontFamily = "sans-serif"; // Use system defaults for CJK
+            } else {
+                document.body.style.fontFamily = "'Product Sans', 'Google Sans', -apple-system, sans-serif";
+            }
+        }
+    </script>
+</body>
+</html>
